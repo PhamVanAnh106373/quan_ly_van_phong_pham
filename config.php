@@ -4,12 +4,19 @@
 // =========================================================================
 // Khai báo biến môi trường riêng cho từng khách trong Azure App Service:
 //   Settings -> Environment variables:
-//   TENANT_NAME, TENANT_PLAN, DB_QUOTA_MB, DB_HOST, DB_NAME, DB_USER, DB_PASS
+//   TENANT_NAME, TENANT_PLAN, WEB_PLAN_INFO,
+//   DB_CPU, DB_RAM, DB_STORAGE_GB, PLAN_PRICE_USD,
+//   DB_HOST, DB_NAME, DB_USER, DB_PASS
 
-$app_version = 'v1.0';
-$tenant_name = getenv('TENANT_NAME') ?: 'Khách hàng 1 - VPP Minh Anh';
-$tenant_plan = getenv('TENANT_PLAN') ?: 'Basic B1 | MySQL B1ms (1 vCore, 2GB RAM, 20GB SSD)';
-$db_quota_mb = (float)(getenv('DB_QUOTA_MB') ?: 20480);
+$app_version    = 'v1.0';
+$tenant_name    = getenv('TENANT_NAME') ?: 'Khách hàng 1 - VPP Minh Anh';
+$db_cpu         = getenv('DB_CPU') ?: '1 vCore';
+$db_ram         = getenv('DB_RAM') ?: '2 GiB';
+$db_storage_gb  = (float)(getenv('DB_STORAGE_GB') ?: 20);
+$plan_price_usd = getenv('PLAN_PRICE_USD') ?: '$14.71 / tháng';
+$web_plan_info  = getenv('WEB_PLAN_INFO') ?: 'Azure App Service Basic B1 (1 vCPU, 1.75 GB RAM — Máy chủ ảo độc lập)';
+$tenant_plan    = getenv('TENANT_PLAN') ?: "Gói Cơ bản (Burstable B1ms: {$db_cpu}, {$db_ram} RAM, {$db_storage_gb} GiB SSD)";
+$db_quota_mb    = (float)(getenv('DB_QUOTA_MB') ?: ($db_storage_gb * 1024));
 
 $db_host = getenv('DB_HOST') ?: 'localhost';
 $db_port = getenv('DB_PORT') ?: '3306';
